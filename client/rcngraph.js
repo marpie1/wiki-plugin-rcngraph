@@ -1187,6 +1187,7 @@
               <button class="walk-play" style="${b}display:none" title="Play or pause (Space)">❚❚</button>
               <button class="walk-next" style="${b}display:none" title="Next step (→)">▶</button>
               <span class="walk-count" style="display:none;font-size:12px;color:#64748b;min-width:70px;text-align:center"></span>
+              <button class="walk-words" style="${b}display:none" title="Change the words of this step without leaving the walk (or double-click the words). Saved to this page.">✎ Edit words</button>
               <button class="walk-voice" style="${b}display:none" title="Read the words aloud, or show them only"></button>
           <select class="walk-speaker" style="font-size:12px;max-width:170px;display:none" title="Whose voice reads the walk (kept in this browser)"></select>
               <button class="walk-voiceset" style="${b}" title="Choose which voice reads the walk, and how fast">⚙ Choose voice</button>
@@ -1201,6 +1202,13 @@
               <div class="walk-voicehint" style="font-size:11px;color:#6b7280;text-align:center;margin-top:4px"></div>
             </div>
             <div class="walk-say" aria-live="polite" style="display:none;margin:8px 4px 0;padding:10px 12px;background:#fff;border:1px solid #c7d2fe;border-radius:8px;font-size:17px;line-height:1.45;color:#1e1b4b"></div>
+            <div class="walk-wordsbox" style="display:none;margin:8px 4px 0">
+              <textarea class="walk-words-in" rows="3" aria-label="The words for this step" style="width:100%;box-sizing:border-box;font:17px/1.45 system-ui,sans-serif;padding:8px 10px;border:1px solid #818cf8;border-radius:8px;resize:vertical;color:#1e1b4b"></textarea>
+              <div style="display:flex;gap:6px;justify-content:center;margin-top:4px">
+                <button class="walk-words-save" style="${b}background:#4f46e5;border-color:#4f46e5;color:#fff;font-weight:600" title="Save these words to the page (⌘/Ctrl-Enter)">✓ Save</button>
+                <button class="walk-words-cancel" style="${b}" title="Leave the words as they were (Esc)">Cancel</button>
+              </div>
+            </div>
             <div class="walk-note" style="font-size:11px;color:#64748b;text-align:center;margin-top:3px"></div>
           </div>`
   }
@@ -1489,7 +1497,10 @@
       $bar.find('.walk-voicepanel').toggle(!!wk.vp)   // before a walk starts too: choose first, then listen
       $bar.find('.walk-voiceset').css('background', wk.vp ? '#eef2ff' : '')
       $bar.find('.walk-start, .walk-pick, .walk-video').toggle(!open)
-      $bar.find('.walk-say').toggle(open)
+      $bar.find('.walk-say').toggle(open && !wk.words)
+      $bar.find('.walk-wordsbox').toggle(open && !!wk.words)
+      $bar.find('.walk-words').toggle(open && !wk.words && canEdit())
+      $bar.find('.walk-say').css('cursor', open && canEdit() ? 'text' : '').attr('title', open && canEdit() ? 'Double-click to change these words' : null)
       $bar.find('.walk-play').text(wk.playing ? '❚❚' : '▶')
       $bar.find('.walk-voice').text(walkPrefs().on ? '🔈 Voice on' : '🔇 Voice off')
       const so = open ? recSpeakerOptions(walk) : '', $sp = $bar.find('.walk-speaker')
@@ -1501,6 +1512,7 @@
     const walkShow = i => {
       const g = graphModel(item), walk = curWalk()
       if (!walk) return
+      if (wk.words) wordsSave(true)
       wk.i = Math.max(0, Math.min(walk.steps.length - 1, i))
       stopVoice()
       elG.rcnFollow = null   // leading now, not following
@@ -1532,7 +1544,54 @@
       if (wk.heard === wk.i && wk.i < curWalk().steps.length - 1) { walkShow(wk.i + 1); return }
       walkUI(); walkSpeak()
     }
+    // ── Changing the words while the walk plays ──
+    // For whoever may edit this page (signed in as its owner, and the page is this
+    // site's own): ✎ Edit words, or a double-click on the words, pauses the walk and
+    // turns the words into a box. Save writes them into the walk in this item and
+    // saves the page; the walk stays open where it was. Nothing is redrawn, since the
+    // saved picture does not hold the words.
+    const canEdit = () => {
+      if (!window.isOwner) return false
+      const $p = $item.parents('.page:first')
+      return !$p.hasClass('remote') && !$p.hasClass('ghost')
+    }
+    const wordsOpen = () => {
+      const walk = curWalk()
+      if (!walk || !canEdit()) return
+      walkPause()
+      wk.words = { w: wk.w, i: wk.i, was: walk.steps[wk.i].say || '' }
+      const ta = $item.find('.walk-words-in').get(0)
+      ta.value = wk.words.was
+      ta.rows = Math.min(8, Math.max(2, Math.ceil(ta.value.length / 60) + 1))
+      walkUI('Save writes the new words into this page.')
+      ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length)
+    }
+    // quiet: closed by stepping to another step or stopping; still saves a change.
+    const wordsSave = quiet => {
+      const a = wk.words
+      if (!a) return
+      const v = $item.find('.walk-words-in').val().replace(/\s+$/, '')
+      wk.words = null
+      let saved = false
+      if (v !== a.was) {
+        const { g, asText } = graphOf(item)
+        const st = g && walkList(g)[a.w] && walkList(g)[a.w].steps[a.i]
+        if (st) {
+          st.say = v
+          item.graphJSON = asText ? JSON.stringify(g) : g
+          wiki.pageHandler.put($item.parents('.page:first'), { type: 'edit', id: item.id, item })
+          saved = true
+        }
+      }
+      if (quiet) return
+      const st = curWalk() && curWalk().steps[wk.i]
+      if (st) $item.find('.walk-say').text(st.say || '')
+      walkUI(saved ? 'Saved to the page. Space plays on.' : '')
+      $item.find('.walk-bar').trigger('focus')
+    }
+    const wordsCancel = () => { wk.words = null; walkUI(); $item.find('.walk-bar').trigger('focus') }
     const walkEnd = () => {
+      if (wk.words) wordsSave(true)
       if (wk.w === null) return
       wk.playing = false; stopVoice()
       const g = graphModel(item)
@@ -1643,6 +1702,16 @@
     $item.on('click.rcnwalk', '.walk-prev', () => walkShow(wk.i - 1))
     $item.on('click.rcnwalk', '.walk-next', () => walkShow(wk.i + 1))
     $item.on('click.rcnwalk', '.walk-close', () => walkEnd())
+    $item.on('click.rcnwalk', '.walk-words', () => wordsOpen())
+    $item.on('dblclick.rcnwalk', '.walk-say', () => wordsOpen())
+    $item.on('click.rcnwalk', '.walk-words-save', () => wordsSave())
+    $item.on('click.rcnwalk', '.walk-words-cancel', () => wordsCancel())
+    // Typing in the box is typing: keep Space and the arrows from the walk and from FedWiki.
+    $item.on('keydown.rcnwalk', '.walk-words-in', e => {
+      e.stopPropagation()
+      if (e.key === 'Escape') { e.preventDefault(); wordsCancel() }
+      else if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); wordsSave() }
+    })
     $item.on('change.rcnwalk', '.walk-speaker', e => { recSetSpeaker(e.target.value); if (wk.playing) walkSpeak() })
     const fillVoices = () => {
       const p = walkPrefs()
