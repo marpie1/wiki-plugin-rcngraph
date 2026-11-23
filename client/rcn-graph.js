@@ -470,7 +470,8 @@
 
     switch (data.action) {
       case 'graphToolReady': {
-        const pageTitle = pending$item.parents('.page').data('title')
+        const $pg = pending$item.parents('.page')
+        const pageTitle = ($pg.data('data') || {}).title || $pg.data('title') || $pg.find('h1').first().text().trim() || undefined
         event.source.postMessage({ action: 'loadGraph', graphJSON: pendingItem.graphJSON || null, pageTitle }, '*')
         break
       }

@@ -1829,8 +1829,12 @@
     switch (data.action) {
       case 'graphToolReady': {
         if (pendingItem) {
-          const pageTitle = pending$item ? pending$item.parents('.page').data('title') : undefined
-          event.source.postMessage({ action: 'loadGraph', graphJSON: pendingItem.graphJSON || null, pageTitle }, '*')
+          // The page's title: wiki-client 0.33 (Wiki Cafe) keeps it in the page's data, not
+          // in data('title'), which was always empty, so the tool showed Untitled.
+          const $pg = pending$item ? pending$item.parents('.page') : null
+          const pageTitle = $pg ? (($pg.data('data') || {}).title || $pg.data('title') || $pg.find('h1').first().text().trim() || undefined) : undefined
+          // fromItem: this window was opened by a wiki item and takes saveGraph back.
+          event.source.postMessage({ action: 'loadGraph', graphJSON: pendingItem.graphJSON || null, pageTitle, fromItem: true }, '*')
         }
         break
       }
