@@ -1877,8 +1877,23 @@
     document.head.appendChild(s)
   }
 
+  // Choosing Rcngraph from the + menu. Without an editor FedWiki opens an empty text box,
+  // and an item left empty is deleted when you click away, so a newcomer's new Graph item
+  // simply vanished. Now the item is made at once, with words that search can find, and
+  // shows its "Open Graph Tool" button. The factory item is already in the page's history,
+  // so this is an edit (factory to rcngraph), the same action the text box would have saved.
+  // Double-click still opens the words for anyone who wants to change them.
+  function editor($item, item) {
+    item.type = 'rcngraph'
+    if (!item.text) item.text = 'RCN Graph'
+    const $page = $item.parents('.page:first')
+    $item.empty()
+    wiki.doPlugin($item, item)
+    wiki.pageHandler.put($page, { type: 'edit', id: item.id, item })
+  }
+
   if (typeof window !== 'undefined') {
-    window.plugins['rcngraph'] = { emit, bind }
+    window.plugins['rcngraph'] = { emit, bind, editor }
     if (!window.rcnGraphListener) {
       window.rcnGraphListener = graphListener
       window.addEventListener('message', graphListener)
