@@ -9,47 +9,47 @@
     {
       "type": "paragraph",
       "id": "2e7c9f04a3b8d651",
-      "text": "Click + at the bottom of a page and choose Rcngraph: the item appears at once, with its Open Graph Tool button (from 0.1.32; before that, an item left with no words vanished). Click Open Graph Tool to open the tool. Use -> Item to save the diagram as an SVG preview back into the wiki item \u2014 node labels in that preview are clickable internal wiki links, and the graph JSON rides along so Edit in Graph Tool reopens the real model. Use -> Wiki to send the diagram to the lineup as a ghost page. Both follow Ward Cunningham's Enrich Any SVG pattern."
+      "text": "Click + at the bottom of a page and choose Rcngraph: the item appears at once, with its Open Graph Tool button (from 0.1.32; before that, an item left with no words vanished). Click Open Graph Tool to open the tool. Use -> Item to save the diagram as an SVG preview back into the wiki item — node labels in that preview are clickable internal wiki links, and the graph JSON rides along so Edit in Graph Tool reopens the real model. Use -> Wiki to send the diagram to the lineup as a ghost page. Both follow Ward Cunningham's Enrich Any SVG pattern."
     },
     {
       "type": "paragraph",
       "id": "c1d2e3f4a5b60001",
-      "text": "Diagram types \u2014 CLD (Causal Loop): map feedback loops and system dynamics. EIP (Enriched Influence Pattern): influence networks with stakeholders, flows, and interventions. NRM (Neighbourhood Risk Management): incident and risk analysis on the Tripod Beta pattern. Trace: follow a path through an existing graph. Wardley: Wardley mapping on an evolution/visibility canvas. OPM (Object-Process Methodology): system structure and process using Dov Dori's ISO 19450 standard, with OPL sentences and Cypher export. SFD (Stock and Flow): stocks, valves, auxiliaries and clouds in the Stella idiom, with XMILE export. LOP (Linkage of Processes): the Deming / API organization-as-a-system map. VSM (Value Stream Mapping): Cindy Jimmerson's healthcare value stream \u2014 four flows in lanes, storm bursts, and a computed sawtooth giving lead time, value-added time and the ratio between them, with a one-click handoff that seeds an A3. Triples: nodes and edges can link to other edges, enabling RDF-style triple referencing for knowledge graph authoring."
+      "text": "Diagram types — CLD (Causal Loop): map feedback loops and system dynamics. EIP (Enriched Influence Pattern): influence networks with stakeholders, flows, and interventions. NRM (Neighbourhood Risk Management): incident and risk analysis on the Tripod Beta pattern. Trace: follow a path through an existing graph. Wardley: Wardley mapping on an evolution/visibility canvas. OPM (Object-Process Methodology): system structure and process using Dov Dori's ISO 19450 standard, with OPL sentences and Cypher export. SFD (Stock and Flow): stocks, valves, auxiliaries and clouds in the Stella idiom, with XMILE export. LOP (Linkage of Processes): the Deming / API organization-as-a-system map. VSM (Value Stream Mapping): Cindy Jimmerson's healthcare value stream — four flows in lanes, storm bursts, and a computed sawtooth giving lead time, value-added time and the ratio between them, with a one-click handoff that seeds an A3. Triples: nodes and edges can link to other edges, enabling RDF-style triple referencing for knowledge graph authoring."
     },
     {
       "type": "paragraph",
       "id": "d2e3f4a5b6c70002",
-      "text": "Import and export: MDL/Vensim CLD, Graphviz .dot, XMILE, Cypher, Wardley JSON, and CSV. A model can also be opened straight from a URL with ?url=, including an RCN Substrate subgraph projection. Multi-trace edges, node and edge layers, canvas legend, and Print are available in all modes. A mode\u2019s backdrop \u2014 EIP columns, Wardley grid, LOP bands, VSM lanes and sawtooth \u2014 is drawn inside the SVG, so it travels into the wiki item and out again; save while still in that mode, because the backdrop only draws there."
+      "text": "Import and export: MDL/Vensim CLD, Graphviz .dot, XMILE, Cypher, Wardley JSON, and CSV. A model can also be opened straight from a URL with ?url=, including an RCN Substrate subgraph projection. Multi-trace edges, node and edge layers, canvas legend, and Print are available in all modes. A mode’s backdrop — EIP columns, Wardley grid, LOP bands, VSM lanes and sawtooth — is drawn inside the SVG, so it travels into the wiki item and out again; save while still in that mode, because the backdrop only draws there."
     },
     {
       "type": "paragraph",
       "id": "b7d1e9c3a5f20814",
-      "text": "Builds: a diagram made in the Graph Tool\u2019s Build mode carries an order for its nodes. The item then shows a Play build button that reveals the diagram right here on the page, step by step: \u25c0 and \u25b6 or the arrow keys move through it, each edge appears once both its nodes are on screen, and what a step just brought in is ringed in indigo. Show all puts the whole diagram back. The Graph Tool\u2019s live build, where the room decides the order, runs in the tool itself."
+      "text": "Builds: a diagram made in the Graph Tool’s Build mode carries an order for its nodes. The item then shows a Play build button that reveals the diagram right here on the page, step by step: ◀ and ▶ or the arrow keys move through it, each edge appears once both its nodes are on screen, and what a step just brought in is ringed in indigo. Show all puts the whole diagram back. The Graph Tool’s live build, where the room decides the order, runs in the tool itself."
     },
     {
       "type": "paragraph",
       "id": "8e7e435485d56e9e",
-      "text": "Walks: a diagram can also carry walks, written in the Graph Tool (press Walk there to play, edit or record one). A walk is a list of steps, each with a sentence or two and the part of the diagram it is about. The item shows a \u25b6 Walk button: each step lights its part, fades the rest, zooms in so a narrow column can read it, and says the words aloud with the browser\u2019s own voice while showing them as a caption. Space pauses, \u25c0 \u25b6 or the arrow keys step, Esc stops, and clicking the drawing pauses so you can look. A walk stops at its questions so a group can talk. Voice off shows the words only. The voice and its speed are chosen in the Graph Tool and remembered by your browser. Signed in on your own site, the walk bar also has \u270e Edit words: press it, or double-click the words, and the walk pauses while the words become a box. Save writes them into this page, and the walk stays on its step. To change what a step lights, use Edit in Graph Tool."
+      "text": "Walks: a diagram can also carry walks, written in the Graph Tool (press Walk there to play, edit or record one). A walk is a list of steps, each with a sentence or two and the part of the diagram it is about. The item shows a ▶ Walk button: each step lights its part, fades the rest, zooms in so a narrow column can read it, and says the words aloud with the browser’s own voice while showing them as a caption. Space pauses, ◀ ▶ or the arrow keys step, Esc stops, and clicking the drawing pauses so you can look. A walk stops at its questions so a group can talk. Voice off shows the words only. The voice and its speed are chosen in the Graph Tool and remembered by your browser. Signed in on your own site, the walk bar also has ✎ Edit words: press it, or double-click the words, and the walk pauses while the words become a box. Save writes them into this page, and the walk stays on its step. To change what a step lights, use Edit in Graph Tool."
     },
     {
       "type": "paragraph",
       "id": "f2b474457cb3f7bd",
-      "text": "Following. Put this page in a lineup beside pages with an RCN timeline, map or drawing, and the items follow each other. Press \u25b6 Walk in any of them: each step lights what it is about there, and the others light what is related to it: full strength for this step, half for earlier steps, the rest faded. Click a box and the timeline lights the bars about it, and the map their places. The others light where it is for them. Click empty space to let go. The timeline's bars are the bridges: each bar names a place on the map (place) and a box in the drawing (eip). One walk plays at a time, and starting one stops the others. A click that lights nothing beside it opens its page as before; beside items that follow, the page opens at the end of the lineup so they stay open, and shift-click always opens it. The full Timeline, Map and Graph Tool, opened from this wiki's assets in another tab, follow too, and lead too."
+      "text": "Following. Put this page in a lineup beside pages with an RCN timeline, map or drawing, and the items follow each other. Press ▶ Walk in any of them: each step lights what it is about there, and the others light what is related to it: full strength for this step, half for earlier steps, the rest faded. Click a box and the timeline lights the bars about it, and the map their places. The others light where it is for them. Click empty space to let go. The timeline's bars are the bridges: each bar names a place on the map (place) and a box in the drawing (eip). One walk plays at a time, and starting one stops the others. A click that lights nothing beside it opens its page as before; beside items that follow, the page opens at the end of the lineup so they stay open, and shift-click always opens it. The full Timeline, Map and Graph Tool, opened from this wiki's assets in another tab, follow too, and lead too."
     },
     {
       "type": "paragraph",
       "id": "eb1078f31385e806",
-      "text": "Opening the explorer. Give the item a set field naming a set file, for example \"set\": \"superior.set.json\", and it shows a \u29c9 Open together button. The button opens the Time Place Causality Explorer, which puts the timeline, the map and the sketch side by side on one page. A bare file name means the site's /assets/NDC/ folder, where the explorer and the full tools sit; a full address can point to a set anywhere."
+      "text": "Opening the explorer. Give the item a set field naming a set file, for example \"set\": \"superior.set.json\", and it shows a ⧉ Open together button. The button opens the Time Place Causality Explorer, which puts the timeline, the map and the sketch side by side on one page. A bare file name means the site's /assets/NDC/ folder, where the explorer and the full tools sit; a full address can point to a set anywhere."
     },
     {
       "type": "paragraph",
       "id": "149c044870cee1eb",
-      "text": "Whole or Step. Beside the item's buttons, Whole \u00b7 Step says what this drawing does while a walk plays, its own or one it follows. Step zooms in on what each step is about. Whole keeps the whole drawing, or wherever you have put it: each step lights its boxes where they are. In Whole, drag the drawing to move it, pinch or \u2318-scroll to zoom, and double-click (or \u2922) to see all of it again. A click on the timeline or the map beside it still brings the drawing to that box. You can switch at any time, in the middle of a walk too, and the choice is remembered in your browser. The Time Place Causality Explorer has the same switch on each of its panes."
+      "text": "Whole or Step. Beside the item's buttons, Whole · Step says what this drawing does while a walk plays, its own or one it follows. Step zooms in on what each step is about. Whole keeps the whole drawing, or wherever you have put it: each step lights its boxes where they are. In Whole, drag the drawing to move it, pinch or ⌘-scroll to zoom, and double-click (or ⤢) to see all of it again. A click on the timeline or the map beside it still brings the drawing to that box. You can switch at any time, in the middle of a walk too, and the choice is remembered in your browser. The Time Place Causality Explorer has the same switch on each of its panes."
     },
     {
       "type": "paragraph",
       "id": "ecb9f84f879a449a",
-      "text": "Hover text. The \ud83d\udcac Hover text button beside the item's buttons turns off the text that pops up when the pointer rests on a bar, a point or a box, in every timeline, map and drawing item on the pages open beside each other, and turns it back on. Turn it off when a room is watching a walk, so a stray pointer doesn't keep covering the picture. Clicks work as before. Your browser remembers the choice. The Time Place Causality Explorer has the same switch in its header."
+      "text": "Hover text. The 💬 Hover text button beside the item's buttons turns off the text that pops up when the pointer rests on a bar, a point or a box, in every timeline, map and drawing item on the pages open beside each other, and turns it back on. Turn it off when a room is watching a walk, so a stray pointer doesn't keep covering the picture. Clicks work as before. Your browser remembers the choice. The Time Place Causality Explorer has the same switch in its header."
     },
     {
       "type": "rcngraph",
@@ -87,7 +87,7 @@
       "item": {
         "type": "paragraph",
         "id": "2e7c9f04a3b8d651",
-        "text": "Create an item using the factory. Click Open Graph Tool to open the tool. Use -> Item to save the diagram as an SVG preview back into the wiki item \u2014 node labels in that preview are clickable internal wiki links, and the graph JSON rides along so Edit in Graph Tool reopens the real model. Use -> Wiki to send the diagram to the lineup as a ghost page. Both follow Ward Cunningham's Enrich Any SVG pattern."
+        "text": "Create an item using the factory. Click Open Graph Tool to open the tool. Use -> Item to save the diagram as an SVG preview back into the wiki item — node labels in that preview are clickable internal wiki links, and the graph JSON rides along so Edit in Graph Tool reopens the real model. Use -> Wiki to send the diagram to the lineup as a ghost page. Both follow Ward Cunningham's Enrich Any SVG pattern."
       },
       "date": 1782864002000
     },
@@ -98,7 +98,7 @@
       "item": {
         "type": "paragraph",
         "id": "c1d2e3f4a5b60001",
-        "text": "Diagram types \u2014 CLD (Causal Loop): map feedback loops and system dynamics. EIP (Enriched Influence Pattern): influence networks with stakeholders, flows, and interventions. NRM (Neighbourhood Risk Management): incident and risk analysis on the Tripod Beta pattern. Trace: follow a path through an existing graph. Wardley: Wardley mapping on an evolution/visibility canvas. OPM (Object-Process Methodology): system structure and process using Dov Dori's ISO 19450 standard, with OPL sentences and Cypher export. SFD (Stock and Flow): stocks, valves, auxiliaries and clouds in the Stella idiom, with XMILE export. LOP (Linkage of Processes): the Deming / API organization-as-a-system map. Triples: nodes and edges can link to other edges, enabling RDF-style triple referencing for knowledge graph authoring."
+        "text": "Diagram types — CLD (Causal Loop): map feedback loops and system dynamics. EIP (Enriched Influence Pattern): influence networks with stakeholders, flows, and interventions. NRM (Neighbourhood Risk Management): incident and risk analysis on the Tripod Beta pattern. Trace: follow a path through an existing graph. Wardley: Wardley mapping on an evolution/visibility canvas. OPM (Object-Process Methodology): system structure and process using Dov Dori's ISO 19450 standard, with OPL sentences and Cypher export. SFD (Stock and Flow): stocks, valves, auxiliaries and clouds in the Stella idiom, with XMILE export. LOP (Linkage of Processes): the Deming / API organization-as-a-system map. Triples: nodes and edges can link to other edges, enabling RDF-style triple referencing for knowledge graph authoring."
       },
       "date": 1782864003000
     },
@@ -141,7 +141,7 @@
       "item": {
         "type": "paragraph",
         "id": "c1d2e3f4a5b60001",
-        "text": "Diagram types \u2014 CLD (Causal Loop): map feedback loops and system dynamics. EIP (Enriched Influence Pattern): influence networks with stakeholders, flows, and interventions. NRM (Neighbourhood Risk Management): incident and risk analysis on the Tripod Beta pattern. Trace: follow a path through an existing graph. Wardley: Wardley mapping on an evolution/visibility canvas. OPM (Object-Process Methodology): system structure and process using Dov Dori's ISO 19450 standard, with OPL sentences and Cypher export. SFD (Stock and Flow): stocks, valves, auxiliaries and clouds in the Stella idiom, with XMILE export. LOP (Linkage of Processes): the Deming / API organization-as-a-system map. VSM (Value Stream Mapping): Cindy Jimmerson's healthcare value stream \u2014 four flows in lanes, storm bursts, and a computed sawtooth giving lead time, value-added time and the ratio between them, with a one-click handoff that seeds an A3. Triples: nodes and edges can link to other edges, enabling RDF-style triple referencing for knowledge graph authoring."
+        "text": "Diagram types — CLD (Causal Loop): map feedback loops and system dynamics. EIP (Enriched Influence Pattern): influence networks with stakeholders, flows, and interventions. NRM (Neighbourhood Risk Management): incident and risk analysis on the Tripod Beta pattern. Trace: follow a path through an existing graph. Wardley: Wardley mapping on an evolution/visibility canvas. OPM (Object-Process Methodology): system structure and process using Dov Dori's ISO 19450 standard, with OPL sentences and Cypher export. SFD (Stock and Flow): stocks, valves, auxiliaries and clouds in the Stella idiom, with XMILE export. LOP (Linkage of Processes): the Deming / API organization-as-a-system map. VSM (Value Stream Mapping): Cindy Jimmerson's healthcare value stream — four flows in lanes, storm bursts, and a computed sawtooth giving lead time, value-added time and the ratio between them, with a one-click handoff that seeds an A3. Triples: nodes and edges can link to other edges, enabling RDF-style triple referencing for knowledge graph authoring."
       },
       "date": 1787712127315
     },
@@ -151,7 +151,7 @@
       "item": {
         "type": "paragraph",
         "id": "d2e3f4a5b6c70002",
-        "text": "Import and export: MDL/Vensim CLD, Graphviz .dot, XMILE, Cypher, Wardley JSON, and CSV. A model can also be opened straight from a URL with ?url=, including an RCN Substrate subgraph projection. Multi-trace edges, node and edge layers, canvas legend, and Print are available in all modes. A mode\u2019s backdrop \u2014 EIP columns, Wardley grid, LOP bands, VSM lanes and sawtooth \u2014 is drawn inside the SVG, so it travels into the wiki item and out again; save while still in that mode, because the backdrop only draws there."
+        "text": "Import and export: MDL/Vensim CLD, Graphviz .dot, XMILE, Cypher, Wardley JSON, and CSV. A model can also be opened straight from a URL with ?url=, including an RCN Substrate subgraph projection. Multi-trace edges, node and edge layers, canvas legend, and Print are available in all modes. A mode’s backdrop — EIP columns, Wardley grid, LOP bands, VSM lanes and sawtooth — is drawn inside the SVG, so it travels into the wiki item and out again; save while still in that mode, because the backdrop only draws there."
       },
       "date": 1787712128315
     },
@@ -171,7 +171,7 @@
       "item": {
         "type": "paragraph",
         "id": "b7d1e9c3a5f20814",
-        "text": "Builds: a diagram made in the Graph Tool\u2019s Build mode carries an order for its nodes. The item then shows a Play build button that reveals the diagram right here on the page, step by step: \u25c0 and \u25b6 or the arrow keys move through it, each edge appears once both its nodes are on screen, and what a step just brought in is ringed in indigo. Show all puts the whole diagram back. The Graph Tool\u2019s live build, where the room decides the order, runs in the tool itself."
+        "text": "Builds: a diagram made in the Graph Tool’s Build mode carries an order for its nodes. The item then shows a Play build button that reveals the diagram right here on the page, step by step: ◀ and ▶ or the arrow keys move through it, each edge appears once both its nodes are on screen, and what a step just brought in is ringed in indigo. Show all puts the whole diagram back. The Graph Tool’s live build, where the room decides the order, runs in the tool itself."
       },
       "after": "d2e3f4a5b6c70002",
       "date": 1791313722633
@@ -192,7 +192,7 @@
       "item": {
         "type": "paragraph",
         "id": "8e7e435485d56e9e",
-        "text": "Walks: a diagram can also carry walks, written in the Graph Tool (press Walk there to play, edit or record one). A walk is a list of steps, each with a sentence or two and the part of the diagram it is about. The item shows a \u25b6 Walk button: each step lights its part, fades the rest, zooms in so a narrow column can read it, and says the words aloud with the browser\u2019s own voice while showing them as a caption. Space pauses, \u25c0 \u25b6 or the arrow keys step, Esc stops, and clicking the drawing pauses so you can look. A walk stops at its questions so a group can talk. Voice off shows the words only. The voice and its speed are chosen in the Graph Tool and remembered by your browser."
+        "text": "Walks: a diagram can also carry walks, written in the Graph Tool (press Walk there to play, edit or record one). A walk is a list of steps, each with a sentence or two and the part of the diagram it is about. The item shows a ▶ Walk button: each step lights its part, fades the rest, zooms in so a narrow column can read it, and says the words aloud with the browser’s own voice while showing them as a caption. Space pauses, ◀ ▶ or the arrow keys step, Esc stops, and clicking the drawing pauses so you can look. A walk stops at its questions so a group can talk. Voice off shows the words only. The voice and its speed are chosen in the Graph Tool and remembered by your browser."
       },
       "after": "b7d1e9c3a5f20814",
       "date": 1792602075757
@@ -213,7 +213,7 @@
       "item": {
         "type": "paragraph",
         "id": "f2b474457cb3f7bd",
-        "text": "Following. Put this page in a lineup beside pages with an RCN timeline, map or drawing, and the items follow each other. Press \u25b6 Walk in any of them: each step lights what it is about there, and the others light what is related to it: full strength for this step, half for earlier steps, the rest faded. Click a box and the timeline lights the bars about it, and the map their places. The others light where it is for them. Click empty space to let go. The timeline's bars are the bridges: each bar names a place on the map (place) and a box in the drawing (eip). One walk plays at a time, and starting one stops the others. A click that lights nothing beside it opens its page as before; beside items that follow, the page opens at the end of the lineup so they stay open, and shift-click always opens it. The full Timeline, Map and Graph Tool, opened from this wiki's assets in another tab, follow too, and lead too."
+        "text": "Following. Put this page in a lineup beside pages with an RCN timeline, map or drawing, and the items follow each other. Press ▶ Walk in any of them: each step lights what it is about there, and the others light what is related to it: full strength for this step, half for earlier steps, the rest faded. Click a box and the timeline lights the bars about it, and the map their places. The others light where it is for them. Click empty space to let go. The timeline's bars are the bridges: each bar names a place on the map (place) and a box in the drawing (eip). One walk plays at a time, and starting one stops the others. A click that lights nothing beside it opens its page as before; beside items that follow, the page opens at the end of the lineup so they stay open, and shift-click always opens it. The full Timeline, Map and Graph Tool, opened from this wiki's assets in another tab, follow too, and lead too."
       },
       "after": "8e7e435485d56e9e",
       "date": 1794193621097
@@ -224,7 +224,7 @@
       "item": {
         "type": "paragraph",
         "id": "eb1078f31385e806",
-        "text": "Opening the explorer. Give the item a set field naming a set file, for example \"set\": \"superior.set.json\", and it shows a \u29c9 Open together button. The button opens the Time Place Causality Explorer, which puts the timeline, the map and the sketch side by side on one page. A bare file name means the site's /assets/NDC/ folder, where the explorer and the full tools sit; a full address can point to a set anywhere."
+        "text": "Opening the explorer. Give the item a set field naming a set file, for example \"set\": \"superior.set.json\", and it shows a ⧉ Open together button. The button opens the Time Place Causality Explorer, which puts the timeline, the map and the sketch side by side on one page. A bare file name means the site's /assets/NDC/ folder, where the explorer and the full tools sit; a full address can point to a set anywhere."
       },
       "after": "f2b474457cb3f7bd",
       "date": 1794195627668
@@ -235,7 +235,7 @@
       "item": {
         "type": "paragraph",
         "id": "149c044870cee1eb",
-        "text": "Whole or Step. Beside the item's buttons, Whole \u00b7 Step says what this drawing does while a walk plays, its own or one it follows. Step zooms in on what each step is about. Whole keeps the whole drawing, or wherever you have put it: each step lights its boxes where they are. In Whole, drag the drawing to move it, pinch or \u2318-scroll to zoom, and double-click (or \u2922) to see all of it again. A click on the timeline or the map beside it still brings the drawing to that box. You can switch at any time, in the middle of a walk too, and the choice is remembered in your browser. The Time Place Causality Explorer has the same switch on each of its panes."
+        "text": "Whole or Step. Beside the item's buttons, Whole · Step says what this drawing does while a walk plays, its own or one it follows. Step zooms in on what each step is about. Whole keeps the whole drawing, or wherever you have put it: each step lights its boxes where they are. In Whole, drag the drawing to move it, pinch or ⌘-scroll to zoom, and double-click (or ⤢) to see all of it again. A click on the timeline or the map beside it still brings the drawing to that box. You can switch at any time, in the middle of a walk too, and the choice is remembered in your browser. The Time Place Causality Explorer has the same switch on each of its panes."
       },
       "after": "eb1078f31385e806",
       "date": 1794945537905
@@ -246,7 +246,7 @@
       "item": {
         "type": "paragraph",
         "id": "ecb9f84f879a449a",
-        "text": "Hover text. The \ud83d\udcac Hover text button beside the item's buttons turns off the text that pops up when the pointer rests on a bar, a point or a box, in every timeline, map and drawing item on the pages open beside each other, and turns it back on. Turn it off when a room is watching a walk, so a stray pointer doesn't keep covering the picture. Clicks work as before. Your browser remembers the choice. The Time Place Causality Explorer has the same switch in its header."
+        "text": "Hover text. The 💬 Hover text button beside the item's buttons turns off the text that pops up when the pointer rests on a bar, a point or a box, in every timeline, map and drawing item on the pages open beside each other, and turns it back on. Turn it off when a room is watching a walk, so a stray pointer doesn't keep covering the picture. Clicks work as before. Your browser remembers the choice. The Time Place Causality Explorer has the same switch in its header."
       },
       "after": "149c044870cee1eb",
       "date": 1794946159593
@@ -257,7 +257,7 @@
       "item": {
         "type": "paragraph",
         "id": "2e7c9f04a3b8d651",
-        "text": "Click + at the bottom of a page and choose Rcngraph: the item appears at once, with its Open Graph Tool button (from 0.1.32; before that, an item left with no words vanished). Click Open Graph Tool to open the tool. Use -> Item to save the diagram as an SVG preview back into the wiki item \u2014 node labels in that preview are clickable internal wiki links, and the graph JSON rides along so Edit in Graph Tool reopens the real model. Use -> Wiki to send the diagram to the lineup as a ghost page. Both follow Ward Cunningham's Enrich Any SVG pattern."
+        "text": "Click + at the bottom of a page and choose Rcngraph: the item appears at once, with its Open Graph Tool button (from 0.1.32; before that, an item left with no words vanished). Click Open Graph Tool to open the tool. Use -> Item to save the diagram as an SVG preview back into the wiki item — node labels in that preview are clickable internal wiki links, and the graph JSON rides along so Edit in Graph Tool reopens the real model. Use -> Wiki to send the diagram to the lineup as a ghost page. Both follow Ward Cunningham's Enrich Any SVG pattern."
       },
       "date": 1795398546281
     }
