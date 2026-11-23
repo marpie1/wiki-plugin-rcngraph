@@ -255,7 +255,7 @@
             ${item.svgString}
           </div>
           <div style="padding:6px 0 0;display:flex;gap:6px;justify-content:center;">
-            <button class="edit-graph" style="cursor:pointer;">Edit in Graph Tool ↗</button>
+            <button class="edit-graph" style="cursor:pointer;" title="Open full size to view and edit">Open ↗</button>
           </div>
           ${buildBar(item)}
           ${walkBar(item)}
