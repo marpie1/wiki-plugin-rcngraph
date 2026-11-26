@@ -1022,6 +1022,40 @@
     requestAnimationFrame(tick)
   }
 
+  // The arrows a step names pulse for a moment (Nov 26 2026, as in the Graph Tool):
+  // a wide amber copy of each lit edge's line sits under it, blinks twice and fades
+  // in WALK_FLASH_MS, then is removed. Fading the rest was not enough: a thin lit
+  // arrow beside others at WALK_SEEN was hard to find while the words ran on.
+  // Reduced motion: a steady glow that fades, no blinking.
+  const WALK_FLASH_MS = 2000
+  function walkFlash(svg, lit) {
+    svg.querySelectorAll('.rcn-walk-flash').forEach(el => el.remove())
+    if (!lit) return
+    const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+    const frames = calm
+      ? [{ opacity: 0.7 }, { opacity: 0.7, offset: 0.8 }, { opacity: 0 }]
+      : [{ opacity: 0.85 }, { opacity: 0.15, offset: 0.22 }, { opacity: 0.85, offset: 0.45 }, { opacity: 0 }]
+    lit.edges.forEach(id => {
+      const g = groupFor(svg, 'edge', id)
+      if (!g) return
+      const line = [...g.querySelectorAll('path')].find(p => {
+        const s = (p.getAttribute('stroke') || '').toLowerCase()
+        return p.getAttribute('d') && s && s !== 'none' && s !== 'transparent' && !/^rgba\(.*,\s*0\)$/.test(s)
+      })
+      if (!line) return
+      const glow = line.cloneNode(false)
+      ;['id', 'marker-end', 'marker-start', 'stroke-dasharray', 'stroke-opacity'].forEach(k => glow.removeAttribute(k))
+      glow.setAttribute('class', 'rcn-walk-flash')
+      glow.setAttribute('stroke', '#f59e0b'); glow.setAttribute('fill', 'none')
+      glow.setAttribute('stroke-width', String((parseFloat(line.getAttribute('stroke-width')) || 2) + 10))
+      glow.setAttribute('stroke-linecap', 'round'); glow.setAttribute('stroke-linejoin', 'round')
+      glow.setAttribute('pointer-events', 'none'); glow.style.opacity = '0'
+      line.parentNode.insertBefore(glow, line)
+      if (glow.animate) glow.animate(frames, { duration: WALK_FLASH_MS, easing: 'ease-out', fill: 'forwards' })
+      setTimeout(() => glow.remove(), WALK_FLASH_MS + 50)
+    })
+  }
+
   // i === null: no walk, everything back to normal.
   // Whole (the Whole / Step switch, rcn-lineup-follow): steps light boxes where they
   // are; the view is the whole drawing or wherever you have dragged and zoomed it.
@@ -1031,6 +1065,7 @@
     if (!svg) return
     const hold = isWhole($item)
     svg.querySelectorAll('.rcn-walk-ring').forEach(el => el.remove())
+    walkFlash(svg, null)
     $item.find('.graph-box').css('max-height', i === null ? '280px' : 'none')
     if (i === null) {
       g.nodes.forEach(n => { const el = groupFor(svg, 'node', n.id); if (el) el.style.opacity = '' })
@@ -1054,6 +1089,7 @@
       const el = groupFor(svg, 'edge', e.id)
       if (el) el.style.opacity = op('edges', String(e.id))
     })
+    walkFlash(svg, lit)
     if (!hold) walkZoom(svg, lit ? [...lit.nodes].map(id => groupFor(svg, 'node', id)).filter(Boolean) : null)
   }
 
