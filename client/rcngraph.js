@@ -1070,6 +1070,7 @@
     if (i === null) {
       g.nodes.forEach(n => { const el = groupFor(svg, 'node', n.id); if (el) el.style.opacity = '' })
       g.edges.forEach(e => { const el = groupFor(svg, 'edge', e.id); if (el) el.style.opacity = '' })
+      ;(g.metaEdges || []).forEach(me => { const el = groupFor(svg, 'meta', me.id); if (el) el.style.opacity = '' })
       if (!hold) walkZoom(svg, null)
       return
     }
@@ -1088,6 +1089,11 @@
     g.edges.forEach(e => {
       const el = groupFor(svg, 'edge', e.id)
       if (el) el.style.opacity = op('edges', String(e.id))
+    })
+    // arrows from or to an arrow or a triple ("Tested by"); the tool puts their ids in lit.edges (Dec 2026)
+    ;(g.metaEdges || []).forEach(me => {
+      const el = groupFor(svg, 'meta', me.id)
+      if (el) el.style.opacity = op('edges', String(me.id))
     })
     walkFlash(svg, lit)
     if (!hold) walkZoom(svg, lit ? [...lit.nodes].map(id => groupFor(svg, 'node', id)).filter(Boolean) : null)
